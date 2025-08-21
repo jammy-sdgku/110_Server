@@ -1,0 +1,11 @@
+1) create the venv
+python3 -m venv  venv
+
+2) activate the venv
+source venv/bin/activate
+
+3)install flask
+pip install flask
+
+3)run app
+python3 server.py
