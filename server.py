@@ -48,6 +48,7 @@ def contact_api():
 #20 int type:int
 #1.234 float type:float
 
+
 #assignment #1 
 
 products = [
@@ -78,7 +79,36 @@ def product_count():
     return f"Number of products: {product_count}" 
 
 
-#Assignment 3 /products/category/<string:category>  to get product by category
+
+#Assignment #2
+coupons=[
+    {"name": "save10", "discount": 0.10},
+    {"name": "save50", "discount": 0.50},
+    ]
+
+@app.get("/coupons")
+def get_coupons():
+    print("Coupons API endpoint accessed")
+    return coupons
+
+@app.post("/coupons")
+def add_coupon():
+    data=request.json   #get the data from the request body
+    coupons.append(data) #add the data to the list
+    return "Coupon added successfully"
+
+@app.get("/coupons/name/<string:name>")
+def coupon_name(name):
+    print ("Coupon name API endpoint accessed")
+    filtered_coupons = [coupon for coupon in coupons if coupon["name"] == name]
+    if filtered_coupons:
+        return {"coupons": filtered_coupons}
+    else:
+        return f"Sorry, we don't have a coupon with the title {name}."
+
+
+
+#Assignment #3 /products/category/<string:category>  to get product by category
 @app.get("/products/category/<string:category>")
 def product_category(category):
     print ("Product category API endpoint accessed")
@@ -135,6 +165,10 @@ def add_student():
     data=request.json   #get the data from the request body
     students.append(data) #add the data to the list
     return "Student added successfully"
+
+
+
+
 
 app.run(debug=True)
 
