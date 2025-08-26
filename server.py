@@ -1,29 +1,32 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
 #home page endpoint
-
 @app.route("/", methods=["GET"])
 def hello_world():
-    return "<h1>Hello World, CH59!</h1>"
+    return "<h1>Hello World, CH59! Welcome to our server.</h1>"
 
+#http://127.0.0.1:5000/cohort59
 @app.route("/cohort59") 
 def hi():
-    return "<h1>Hello Cohort#59</h1>"
+    return "<h1>Hello Cohort#59.</h1>"
 
+#http://127.0.0.1:5000/home
 @app.get("/home")
 def home():
     print("Home endpoint accessed")
     return "Welcome to the home page!"
 
+#http://127.0.0.1:5000/about
 @app.get("/about")
 def about():
     print("about endpoint accessed")
     return "Welcome to the about page!"
 
-#API and list
+#API (Application Programing  Interface) and list - get request and return response
 
+#http://127.0.0.1:5000/api/students
 @app.get("/api/students")
 def students():
     print ("Student endpoint accessed")
@@ -31,11 +34,11 @@ def students():
     return student_names
 
 #path parameter / dynamic route
-
 @app.get("/greet/<name>") #string, int or float can be used here. Default is string.
 def greet(name):
     return f"Hello {name}"
 
+#http://127.0.0.1:5000/contact
 @app.get("/contact")
 def contact_api():
     print ("Contact API endpoint accessed")
@@ -45,14 +48,28 @@ def contact_api():
 #20 int type:int
 #1.234 float type:float
 
+#assignment #1 
+
+products = [
+            {"title":"Wireless Mouse", "price" :"$40.00","category": "electronics"},
+            {"title":"Wireless Keyboard", "price":"$50.00", "category": "electronics"},
+            {"title":"HDMI Cable", "price":"$10.00", "category": "cables"}
+            ]
+
+#http://127.0.0.1:5000/products
 @app.get("/products")
 def product_api():
     print ("Product API endpoint accessed")
-    products = {"Wireless Mouse": "$40.00", "Wireless Keyboard": "$50.00"}
     #product_count=len(products) 
     return products
     #return f"Products:{products} <br> Products Count:{product_count}"
-    
+
+@app.post("/products")
+def add_product():
+    data=request.json   #get the data from the request body
+    products.append(data) #add the data to the list
+    return "Product added successfully"   
+
 @app.get("/products/count")
 def product_count():
     print ("Product count API endpoint accessed")
@@ -60,6 +77,65 @@ def product_count():
     product_count=len(products) 
     return f"Number of products: {product_count}" 
 
+
+#Assignment 3 /products/category/<string:category>  to get product by category
+@app.get("/products/category/<string:category>")
+def product_category(category):
+    print ("Product category API endpoint accessed")
+    filtered_products = [product for product in products if product["category"] == category]
+    if filtered_products:
+        return {"products": filtered_products}
+    else:
+        return f"Sorry, we don't have products in the {category} category"
+
+#/products/price/<string:price>   to get product by price
+@app.get("/products/price/<string:price>")
+def product_price(price):
+    print ("Product price API endpoint accessed")
+    filtered_products = [product for product in products if product["price"] == price]
+    if filtered_products:
+        return {"products": filtered_products}
+    else:
+        return f"Sorry, we don't have products with the price {price}."
+
+#/products/title/<string:title>  to get product by title  
+@app.get("/products/title/<string:title>")
+def product_title(title):
+    print ("Product title API endpoint accessed")
+    filtered_products = [product for product in products if product["title"] == title]
+    if filtered_products:
+        return {"products": filtered_products}
+    else:
+        return f"Sorry, we don't have a product with the title {title}."
+
+@app.get("/api/reports/total")   #to get total value of catelog
+def total_value():
+    print ("Total value API endpoint accessed")
+    total = 0
+    for product in products:
+        price = float(product["price"].strip("$"))
+        total += price
+    return f"Total value of the catalog: ${total:.2f}"
+    
+#Students API with GET and POST methods
+
+students=[
+    {"id":1, "name": "Bruce", "age":54, "email": "bruce@gmail.com"},
+    {"id":2, "name": "Clark", "age":49, "email": "clark@gmail.com"},
+    {"id":3, "name": "Diana", "age":30, "email": "diana@gmail.com"},
+    {"id":4, "name": "Barry", "age":28, "email": "barry@gmail.com"},
+    ]
+
+@app.get("/students")
+def get_students():
+    return students
+
+@app.post("/students")
+def add_student():
+    data=request.json   #get the data from the request body
+    students.append(data) #add the data to the list
+    return "Student added successfully"
+
 app.run(debug=True)
 
-#
+#app.run(debug=True, port=5001) #to run on different port
