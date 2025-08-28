@@ -49,7 +49,7 @@ def contact_api():
 #1.234 float type:float
 
 
-#assignment #1 
+#assignment #1 -----------------------------------------------------------
 
 products = [
             {"title":"Wireless Mouse", "price" :"$40.00","category": "electronics"},
@@ -80,12 +80,13 @@ def product_count():
 
 
 
-#Assignment #2
+#assignment #2-----------------------------------------------------------
+
 coupons=[
     {"name": "save10", "discount": 0.10},
     {"name": "save50", "discount": 0.50},
     ]
-
+#add endpoints
 @app.get("/coupons")
 def get_coupons():
     print("Coupons API endpoint accessed")
@@ -108,7 +109,9 @@ def coupon_name(name):
 
 
 
-#Assignment #3 /products/category/<string:category>  to get product by category
+#assignment #3 ------------------------------------------------------------
+
+# /products/category/<string:category>  to get product by category
 @app.get("/products/category/<string:category>")
 def product_category(category):
     print ("Product category API endpoint accessed")
@@ -147,7 +150,7 @@ def total_value():
         total += price
     return f"Total value of the catalog: ${total:.2f}"
     
-#Students API with GET and POST methods
+#Students API with GET and POST methods-----------------------------------------
 
 students=[
     {"id":1, "name": "Bruce", "age":54, "email": "bruce@gmail.com"},
