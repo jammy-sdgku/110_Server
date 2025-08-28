@@ -96,16 +96,16 @@ def get_coupons():
 def add_coupon():
     data=request.json   #get the data from the request body
     coupons.append(data) #add the data to the list
-    return "Coupon added successfully"
+    return "Coupon added successfully", 201 #201 means created successfully
 
 @app.get("/coupons/name/<string:name>")
 def coupon_name(name):
-    print ("Coupon name API endpoint accessed")
-    filtered_coupons = [coupon for coupon in coupons if coupon["name"] == name]
+    print ("Coupon by name API endpoint accessed")
+    filtered_coupons = [coupon for coupon in coupons if coupon["name"] == name] #list comprehension
     if filtered_coupons:
         return {"coupons": filtered_coupons}
     else:
-        return f"Sorry, we don't have a coupon with the title {name}."
+        return f"Sorry, we don't have a coupon with the title {name}.", 404 #404 means not found
 
 
 
@@ -114,7 +114,7 @@ def coupon_name(name):
 # /products/category/<string:category>  to get product by category
 @app.get("/products/category/<string:category>")
 def product_category(category):
-    print ("Product category API endpoint accessed")
+    print ("Product by category API endpoint accessed")
     filtered_products = [product for product in products if product["category"] == category]
     if filtered_products:
         return {"products": filtered_products}
@@ -124,7 +124,7 @@ def product_category(category):
 #/products/price/<string:price>   to get product by price
 @app.get("/products/price/<string:price>")
 def product_price(price):
-    print ("Product price API endpoint accessed")
+    print ("Product by price API endpoint accessed")
     filtered_products = [product for product in products if product["price"] == price]
     if filtered_products:
         return {"products": filtered_products}
@@ -134,7 +134,7 @@ def product_price(price):
 #/products/title/<string:title>  to get product by title  
 @app.get("/products/title/<string:title>")
 def product_title(title):
-    print ("Product title API endpoint accessed")
+    print ("Product by title API endpoint accessed")
     filtered_products = [product for product in products if product["title"] == title]
     if filtered_products:
         return {"products": filtered_products}
@@ -169,8 +169,58 @@ def add_student():
     students.append(data) #add the data to the list
     return "Student added successfully"
 
+#final report ----------------------------------------------------------------##### 
+products_list = [
+  {"id": 1, "title": "Laptop", "category": "Electronics", "price": 899.99},
+  {"id": 2, "title": "Headphones", "category": "Electronics", "price": 199.99},
+  {"id": 3, "title": "Coffee Mug", "category": "Kitchen", "price": 12.50},
+  {"id": 4, "title": "Notebook", "category": "Stationery", "price": 5.99}
+]
+@app.get("/products_list")
+def get_all_products():
+    return products_list
 
+#post to products_list
+@app.post("/products_list")
+def save_product():
+    data=request.json   #get the data from the request body
+    products_list.append(data) #add the data to the list
+    return "Product list updated successfully"
 
+#get from products_list by category
+@app.get("/products_list/category/<string:category>")
+def product_list_category(category):
+    print ("Product by category API endpoint accessed")
+    filtered_products_list = [product for product in products_list if product["category"] == category]
+    if filtered_products_list:
+        return {"products_list": filtered_products_list}
+    else:
+        return f"Sorry, we don't have products in the {category} category"
+    
+#to get products with a price lower than the specified amount
+@app.get("/products_list/price/<price>")   
+def products_below_price(price):
+    print ("Products below price API endpoint accessed")
+    try:
+        price = float(price)
+    except ValueError:
+        return "Invalid price format. Please provide a numeric value.", 400
+
+    filtered_products_list = [product for product in products_list if float(product["price"]) < price]
+    if filtered_products_list:
+        return {"products_list": filtered_products_list}
+    else:
+        return f"Sorry, we don't have products below the price ${price:.2f}."
+    
+#get from products_list by title/name
+@app.get("/products_list/search/<string:title>")
+def product_list_title(title):
+    print ("Product list by title API endpoint accessed")
+    filtered_products_list = [product for product in products_list if product["title"] == title]
+    if filtered_products_list:
+        return {"products_list": filtered_products_list}
+    else:
+        return f"Sorry, we don't have a product with the name {title}."
 
 
 app.run(debug=True)
